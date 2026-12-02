@@ -12,17 +12,19 @@ class Day2Test {
 
   @BeforeEach
   void setUp() {
-    List<String> input = List.of();
+    final List<String> input = List.of("obbvb");
     day = new Day2(input);
   }
 
   @Test
   void part1_success() {
-    assertEquals(-1L, day.part1());
+    assertEquals(16L, day.part1());
   }
 
   @Test
   void part2_success() {
-    assertEquals(-1L, day.part2());
+    final List<String> input = List.of("rybryb");
+    day = new Day2(input);
+    assertEquals(32L, day.part2());
   }
 }
