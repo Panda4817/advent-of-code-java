@@ -12,17 +12,17 @@ class Day5Test {
 
   @BeforeEach
   void setUp() {
-    List<String> input = List.of();
+    List<String> input = List.of("[9] [*9] [/2] [1->9] [oct] [bksp]");
     day = new Day5(input);
   }
 
   @Test
   void part1_success() {
-    assertEquals(-1L, day.part1());
+    assertEquals(4268L, day.part1());
   }
 
   @Test
   void part2_success() {
-    assertEquals(-1L, day.part2());
+    assertEquals(35332647L, day.part2());
   }
 }
