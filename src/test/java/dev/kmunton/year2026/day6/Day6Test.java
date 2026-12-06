@@ -12,17 +12,25 @@ class Day6Test {
 
   @BeforeEach
   void setUp() {
-    List<String> input = List.of();
+    List<String> input = """
+      7-8
+      6-9,8
+      1-4,6
+      5-7,6,2
+      9-2,4
+      3-1
+      8-3
+      """.lines().toList();
     day = new Day6(input);
   }
 
   @Test
   void part1_success() {
-    assertEquals(-1L, day.part1());
+    assertEquals(6L, day.part1());
   }
 
   @Test
   void part2_success() {
-    assertEquals(-1L, day.part2());
+    assertEquals("(12,22)", day.part2Test());
   }
 }
