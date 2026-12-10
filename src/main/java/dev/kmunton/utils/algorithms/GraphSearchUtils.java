@@ -77,6 +77,80 @@ public class GraphSearchUtils {
     return List.of(); // No path found
   }
 
+  /**
+   * Performs the A* search algorithm to find the shortest path from the start node
+   * to a node satisfying the supplied goal predicate.
+   *
+   * <p>The search uses the actual cost from the start node combined with the supplied
+   * heuristic estimate to prioritise which nodes to explore. If a better route to an
+   * already queued node is discovered, a new queue entry is added. Stale queue entries
+   * are ignored when they are later removed from the priority queue.
+   *
+   * <p>For A* to guarantee an optimal shortest path, the heuristic should not
+   * overestimate the remaining cost to the goal.
+   *
+   * @param start        the starting node
+   * @param isGoal       predicate used to determine whether a node is a goal
+   * @param getNeighbors function returning neighbouring nodes and the cost of moving
+   *                     to each neighbour
+   * @param heuristic    function estimating the remaining cost from a node to the goal
+   * @param <T>          the type of node
+   * @return the shortest path from the start node to a goal node, or an empty list
+   *         if no goal can be reached
+   */
+  public static <T> List<T> aStarSearchWithoutOpenSetTracker(
+    T start,
+    Predicate<T> isGoal,
+    Function<T, Map<T, Integer>> getNeighbors,
+    ToIntFunction<T> heuristic
+  ) {
+    PriorityQueue<Node<T>> openSet = new PriorityQueue<>();
+    Map<T, Integer> gCosts = new HashMap<>();
+    Map<T, T> cameFrom = new HashMap<>();
+
+    openSet.add(new Node<>(start, 0, heuristic.applyAsInt(start)));
+    gCosts.put(start, 0);
+
+    while (!openSet.isEmpty()) {
+      Node<T> current = openSet.poll();
+
+      // Ignore an old queue entry if a better route to this state
+      // has been discovered since it was added.
+      if (current.gCost != gCosts.get(current.value)) {
+        continue;
+      }
+
+      if (isGoal.test(current.value)) {
+        return reconstructPath(cameFrom, current.value);
+      }
+
+      for (Map.Entry<T, Integer> neighborEntry :
+        getNeighbors.apply(current.value).entrySet()) {
+
+        T neighbor = neighborEntry.getKey();
+
+        int tentativeGCost =
+          current.gCost + neighborEntry.getValue();
+
+        if (tentativeGCost <
+          gCosts.getOrDefault(neighbor, Integer.MAX_VALUE)) {
+
+          cameFrom.put(neighbor, current.value);
+          gCosts.put(neighbor, tentativeGCost);
+
+          int fCost =
+            tentativeGCost + heuristic.applyAsInt(neighbor);
+
+          openSet.add(
+            new Node<>(neighbor, tentativeGCost, fCost)
+          );
+        }
+      }
+    }
+
+    return List.of();
+  }
+
     /**
      * Performs the A* search algorithm to find the shortest path from the start node to the goal node.
      *
