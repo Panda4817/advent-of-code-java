@@ -12,17 +12,21 @@ class Day8Test {
 
   @BeforeEach
   void setUp() {
-    List<String> input = List.of();
+    List<String> input = """
+      Seed: abcde
+      Password start: 60
+      Password length: 8
+      """.lines().toList();
     day = new Day8(input);
   }
 
   @Test
   void part1_success() {
-    assertEquals(-1L, day.part1());
+    assertEquals("dceacbed", day.part1());
   }
 
   @Test
   void part2_success() {
-    assertEquals(-1L, day.part2());
+    assertEquals("edebcaac", day.part2());
   }
 }

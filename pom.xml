@@ -20,6 +20,11 @@
             <version>5.0.1</version>
         </dependency>
         <dependency>
+            <groupId>de.uni-freiburg.informatik.ultimate</groupId>
+            <artifactId>smtinterpol</artifactId>
+            <version>2.5-1242-g5c50fb6d</version>
+        </dependency>
+        <dependency>
             <groupId>org.jgrapht</groupId>
             <artifactId>jgrapht-core</artifactId>
             <version>1.5.2</version>
