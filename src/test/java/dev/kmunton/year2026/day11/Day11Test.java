@@ -12,17 +12,30 @@ class Day11Test {
 
   @BeforeEach
   void setUp() {
-    List<String> input = List.of();
+    List<String> input = """
+      acc = acc + 48 if acc < 460
+      acc = 1538 - acc
+      acc = 2109 - acc if acc > 1055
+      acc = acc + 513
+      acc = acc + -8 if acc > 1554
+      acc = 3937 - acc
+      acc = 4773 - acc if acc > 2385
+      acc = acc + 1 if acc > 2380
+      acc = 4765 - acc if acc < 2382
+      acc = acc + -1 if acc < 2384
+      acc = 4769 - acc if acc < 2385
+      acc = acc + -359
+      """.lines().toList();
     day = new Day11(input);
   }
 
   @Test
   void part1_success() {
-    assertEquals(-1L, day.part1());
+    assertEquals(3545L, day.part1());
   }
 
   @Test
   void part2_success() {
-    assertEquals(-1L, day.part2());
+    assertEquals(40L, day.part2());
   }
 }
